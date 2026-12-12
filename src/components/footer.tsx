@@ -1,7 +1,14 @@
+import { useState } from 'hono/jsx';
+
+import Links from './links.js';
+
 export default function Footer() {
+  const [year] = useState(() => new Date().getFullYear());
+
   return (
-    <footer id='footer'>
-      <p class='footer__text'>Carlos Acosta © {new Date().getFullYear()}</p>
+    <footer class='site-bar'>
+      <Links />
+      <span> © {year}</span>
     </footer>
   );
 }

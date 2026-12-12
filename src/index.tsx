@@ -1,16 +1,13 @@
-import type { FC } from 'hono/jsx';
+import type { Child, FC } from 'hono/jsx';
 
 import { serveStatic } from '@hono/node-server/serve-static';
 import { Hono } from 'hono';
-// import type { Repo } from './types/repo.js';
 
 import Footer from './components/footer.js';
 import Header from './components/header.js';
-import Links from './components/links.js';
 import Main from './components/main.js';
 import Repos from './components/repos.js';
 import { projects } from './data/projects.js';
-// import getRepos from './lib/github.js';
 
 const app = new Hono();
 
@@ -24,16 +21,22 @@ const socialImage = `${siteUrl}static/og-image.png`;
 const socialImageAlt =
   'Carlos Acosta — self-taught developer based in Colombia. Full-stack development, with a growing focus on AI.';
 
-const Layout: FC = ({ children }) => {
+const Layout: FC<{ children: Child; projectsPage?: boolean }> = ({
+  children,
+  projectsPage = false,
+}) => {
+  const title = projectsPage ? 'Selected projects | Carlos Acosta' : siteTitle;
+  const canonical = projectsPage ? siteUrl + 'projects' : siteUrl;
+
   return (
     <html lang='en'>
       <head>
         <meta charset='UTF-8' />
         <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-        <title>{siteTitle}</title>
+        <title>{title}</title>
 
         <meta name='description' content={siteDescription} />
-        <link rel='canonical' href={siteUrl} />
+        <link rel='canonical' href={canonical} />
 
         <meta
           name='keywords'
@@ -43,15 +46,14 @@ const Layout: FC = ({ children }) => {
         <meta name='author' content='Carlos Acosta' />
         <meta name='robots' content='index, follow' />
 
-        {/* <!-- Theme --> */}
-        <meta name='theme-color' content='#0a0a0a' />
-        <meta name='color-scheme' content='dark' />
+        <meta name='theme-color' content='#e9ebe5' />
+        <meta name='color-scheme' content='light' />
 
         {/* <!-- Open Graph --> */}
         <meta property='og:type' content='website' />
-        <meta property='og:title' content={siteTitle} />
+        <meta property='og:title' content={title} />
         <meta property='og:description' content={siteDescription} />
-        <meta property='og:url' content={siteUrl} />
+        <meta property='og:url' content={canonical} />
         <meta property='og:image' content={socialImage} />
         <meta property='og:image:type' content='image/png' />
         <meta property='og:image:width' content='1200' />
@@ -61,7 +63,7 @@ const Layout: FC = ({ children }) => {
 
         {/* <!-- Twitter --> */}
         <meta name='twitter:card' content='summary_large_image' />
-        <meta name='twitter:title' content={siteTitle} />
+        <meta name='twitter:title' content={title} />
         <meta name='twitter:description' content={siteDescription} />
         <meta name='twitter:image' content={socialImage} />
         <meta name='twitter:image:alt' content={socialImageAlt} />
@@ -69,27 +71,36 @@ const Layout: FC = ({ children }) => {
         <link rel='stylesheet' href='/static/reset.css' />
         <link rel='stylesheet' href='/static/style.css' />
       </head>
-      <body>{children}</body>
+      <body>
+        <Header projectsPage={projectsPage} />
+        <main>{children}</main>
+        <Footer />
+        <script type='module' src='/static/marcus/play.js'></script>
+      </body>
     </html>
   );
 };
 
-function Portfolio() {
-  return (
-    <Layout>
-      <main>
-        <Header />
+app.get('/', c =>
+  c.html(
+    '<!DOCTYPE html>' +
+    (
+      <Layout>
         <Main />
-        <Links />
-        <Repos projects={projects} />
-        <Footer />
-      </main>
-    </Layout>
-  );
-}
+      </Layout>
+    )
+  )
+);
 
-app.get('/', async c => {
-  return c.html('<!DOCTYPE html>' + <Portfolio />);
-});
+app.get('/projects', c =>
+  c.html(
+    '<!DOCTYPE html>' +
+    (
+      <Layout projectsPage>
+        <Repos projects={projects} />
+      </Layout>
+    )
+  )
+);
 
 export default app;

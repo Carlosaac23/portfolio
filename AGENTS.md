@@ -30,3 +30,60 @@ Whenever the user requests Git commits, delegate the task to the committer subag
 ## Security & Configuration
 
 Keep `.env` and tokens out of Git. Configuration supports `PORT` (default `3000`), optional `GITHUB_TOKEN`, and `CACHE_TTL_MS` (default `3600000`). Avoid logging credentials or including them in screenshots and fixtures.
+
+## Subagent Delegation
+
+The primary agent is responsible for planning, coordination, and final verification. Delegate specialized tasks to the appropriate subagents defined in `.codex/agents/` or provided by Codex.
+
+### Explorer
+
+- Delegate codebase exploration to `explorer` before planning complex changes.
+- Request relevant files, dependencies, execution flows, and existing conventions.
+- Use its findings to produce the implementation plan.
+- Do not delegate architectural decisions or implementation tasks to `explorer`.
+
+### Implementer
+
+- Whenever the user approves a plan or requests its implementation, always delegate execution to `implementer`.
+- Provide the complete approved plan without modifying or omitting details.
+- Wait for the implementer to finish before proceeding.
+- Resolve any questions or blockers raised by the implementer.
+- Consult the user if resolving a blocker requires changing the approved plan.
+- Do not delegate the planning phase to `implementer`.
+
+### Tester
+
+- Delegate testing and validation to `tester` after implementation.
+- Require relevant build, lint, and formatting checks.
+- Verify affected application flows and API contracts.
+- Create or update automated tests only when an existing testing framework is available or the user explicitly approves introducing one.
+- Do not proceed to final approval while relevant validation failures remain unresolved.
+- Report any checks that could not be performed.
+
+### Reviewer
+
+- Delegate code review to `reviewer` after implementation and validation.
+- Require verification against the original approved plan.
+- Prioritize correctness, security, regressions, and maintainability.
+- Delegate necessary corrections back to `implementer`.
+- Consult the user before making corrections that change the approved plan.
+- Repeat validation and review after corrections.
+
+### Committer
+
+- Whenever the user requests Git commits, delegate the task to `committer`.
+- Wait for the committer to finish and report the results.
+- Only create commits when explicitly requested by the user.
+- Never push changes automatically.
+
+### General Rules
+
+- The primary agent owns planning, coordination, and final verification.
+- Provide each subagent with sufficient context, requirements, and constraints.
+- Ensure all subagents follow repository guidelines and conventions.
+- Do not delegate unnecessarily for trivial tasks, except where delegation is explicitly required.
+- Never allow multiple subagents to modify the same files concurrently.
+- Do not silently modify the approved plan or expand its scope.
+- Do not proceed with unresolved blockers that require user clarification.
+- Verify subagent results before reporting task completion.
+- Report unresolved blockers, validation failures, and deviations to the user.
