@@ -93,7 +93,7 @@ header.site-bar {
   display: none;
 }
 
-@media (max-widht: 700px) {
+@media (max-width: 700px) {
   .site-actions {
     gap: 0.75rem;
   }
