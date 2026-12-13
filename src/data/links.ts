@@ -1,4 +1,4 @@
-import type { Link } from '../types/link.js';
+import type { Link } from '../types/index.js';
 
 export const links: Link[] = [
   {

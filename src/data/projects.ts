@@ -1,4 +1,4 @@
-import type { Project } from '../types/project.js';
+import type { Project } from '../types/index.js';
 
 export const projects: readonly Project[] = [
   {

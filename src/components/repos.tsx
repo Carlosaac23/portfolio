@@ -1,4 +1,4 @@
-import type { Project } from '../types/project.js';
+import type { Project } from '../types/index.js';
 
 import MarcusAurelius from './marcus-aurelius.js';
 import ProjectCard from './project-card.js';
