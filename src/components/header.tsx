@@ -1,15 +1,16 @@
-export default function Header() {
+import SoundToggle from './sound-toggle.js';
+
+export default function Header({ projectsPage }: { projectsPage: boolean }) {
   return (
-    <header id='header'>
-      <div class='header__div'>
-        <img
-          class='header__img'
-          fetchpriority='high'
-          height={36}
-          width={36}
-          src='/static/profile.webp'
-          alt='GitHub Profile Pic'
-        />
+    <header class='site-bar'>
+      <a href='/' aria-label='Carlos Acosta, home'>
+        C. A. / Portfolio
+      </a>
+      <div class='site-actions'>
+        <nav aria-label='Main navigation'>
+          {projectsPage ? <a href='/'>← Home</a> : <a href='/projects'>Projects →</a>}
+        </nav>
+        <SoundToggle />
       </div>
     </header>
   );

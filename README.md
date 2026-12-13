@@ -16,13 +16,13 @@ cp .env.example .env
 pnpm dev
 ```
 
-Open `http://localhost:3000` (or the port configured in `.env`). The development server reloads when source files change.
+Open `http://localhost:4000` (or the port configured in `.env`). The development server reloads when source files change.
 
 ## Configuration
 
 | Variable | Default | Purpose           |
 | -------- | ------- | ----------------- |
-| `PORT`   | `3000`  | HTTP server port. |
+| `PORT`   | `4000`  | HTTP server port. |
 
 ## Build and checks
 
@@ -63,7 +63,6 @@ public/static/
 ├── projects/         # Project screenshots
 ├── og-image.png      # Social sharing image (1200 × 630)
 ├── og-image.svg      # Editable source for the sharing image
-├── profile.webp      # Profile image
 ├── reset.css
 └── style.css
 ```

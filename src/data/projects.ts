@@ -1,4 +1,4 @@
-import type { Project } from '../types/project.js';
+import type { Project } from '../types/index.js';
 
 export const projects: readonly Project[] = [
   {
@@ -19,7 +19,7 @@ export const projects: readonly Project[] = [
     description: 'A web interface for managing veterinary patients and their records.',
     repositoryUrl: 'https://github.com/Carlosaac23/APV-frontend',
     demoUrl: 'https://apv-frontend.carlosaac232001.workers.dev/',
-    technologies: ['React', 'Vite', 'Tailwind CSS', 'shadcn/ui'],
+    technologies: ['React', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'MongoDB'],
     image: {
       src: '/static/projects/apv.png',
       alt: 'APV landing page with an overview of the veterinary dashboard',
