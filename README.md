@@ -63,7 +63,6 @@ public/static/
 ├── projects/         # Project screenshots
 ├── og-image.png      # Social sharing image (1200 × 630)
 ├── og-image.svg      # Editable source for the sharing image
-├── profile.webp      # Profile image
 ├── reset.css
 └── style.css
 ```
