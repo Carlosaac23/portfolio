@@ -76,6 +76,8 @@ const Layout: FC<{ children: Child; projectsPage?: boolean }> = ({
         <main>{children}</main>
         <Footer />
         <script type='module' src='/static/marcus/play.js'></script>
+        <script type='module' src='/static/sound.js'></script>
+        <script type='module' src='/static/nav.js'></script>
       </body>
     </html>
   );

@@ -52,6 +52,58 @@ a:focus-visible {
   gap: 1rem;
 }
 
+header.site-bar {
+  align-items: center;
+}
+
+.site-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sound-toggle {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sound-toggle:hover {
+  opacity: 0.6;
+}
+
+.sound-toggle .icon {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound-toggle[aria-pressed='false'] .waves,
+.sound-toggle[aria-pressed='true'] .cross {
+  display: none;
+}
+
+@media (max-widht: 700px) {
+  .site-actions {
+    gap: 0.75rem;
+  }
+
+  .sound-toggle {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+  }
+}
+
 header {
   padding-block: 1.55rem 1.1rem;
   border-bottom: 1px solid var(--rule);
