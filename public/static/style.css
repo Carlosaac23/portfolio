@@ -170,8 +170,34 @@ h1 {
   font: 0.69rem/1.4 monospace;
 }
 
+.project article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13.5rem;
+  grid-template-areas:
+    'head img'
+    'body img';
+  column-gap: 1.75rem;
+  align-items: start;
+}
+
 .project h2 {
+  grid-area: head;
   font-size: clamp(1.5rem, 2.33vw, 1.75rem);
+}
+
+.project-body {
+  grid-area: body;
+}
+
+.project img {
+  grid-area: img;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+  border: 1px solid var(--rule);
+  filter: grayscale(1) sepia(0.2) hue-rotate(62deg) saturate(0.55) contrast(0.94);
 }
 
 .project p {
@@ -229,6 +255,18 @@ h1 {
   .project {
     display: block;
     padding-block: 1.15rem 2.4rem;
+  }
+
+  .project article {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'head'
+      'img'
+      'body';
+  }
+
+  .project img {
+    margin: 0.9rem 0 1rem;
   }
 
   .project p {

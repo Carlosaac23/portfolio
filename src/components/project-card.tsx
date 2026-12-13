@@ -1,4 +1,4 @@
-import type { Project } from '../types/project.js';
+import type { Project } from '../types/index.js';
 
 export default function ProjectCard({
   name,
@@ -7,6 +7,7 @@ export default function ProjectCard({
   index,
   demoUrl,
   repositoryUrl,
+  image,
 }: Project & { index: number }) {
   return (
     <li class='project'>
@@ -24,17 +25,29 @@ export default function ProjectCard({
             {name}
           </a>
         </h2>
-        <p>{description}</p>
-        <div class='project-meta'>
-          <span>{technologies.join(' · ')}</span>
-          <a
-            href={demoUrl ?? repositoryUrl}
-            aria-label={'Visit ' + name}
-            target='_blank'
-            rel='noopener noreferrer'
-          >
-            Visit ↗
-          </a>
+        {image && (
+          <img
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading='lazy'
+            decoding='async'
+          />
+        )}
+        <div class='project-body'>
+          <p>{description}</p>
+          <div class='project-meta'>
+            <span>{technologies.join(' · ')}</span>
+            <a
+              href={demoUrl ?? repositoryUrl}
+              aria-label={'Visit ' + name}
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              Visit ↗
+            </a>
+          </div>
         </div>
       </article>
     </li>
