@@ -17,8 +17,8 @@ export default function Home() {
         </div>
       </header>
       <p className="mt-4">
-        I&apos;m a self-taught developer based in Colombia. I like <del>fullstack</del> backend
-        development, and study systems engineering with a growing focus on AI.
+        I build APIs and developer tools. I&apos;m a self-taught developer based in Colombia,
+        studying systems engineering with a growing focus on AI.
       </p>
 
       <Links />

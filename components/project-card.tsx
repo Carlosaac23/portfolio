@@ -21,7 +21,7 @@ export default function ProjectCard({
             rel="noopener noreferrer"
           >
             {name}
-            <ArrowUpRight aria-hidden="true" className="size-3.5 shrink-0" />
+            <ArrowUpRight aria-hidden="true" className="project-link-arrow size-3.5 shrink-0" />
           </a>
         </h3>
         <p className="text-sm">{description}</p>
@@ -39,7 +39,7 @@ export default function ProjectCard({
             rel="noopener noreferrer"
           >
             Live demo
-            <ArrowUpRight aria-hidden="true" className="size-3 shrink-0" />
+            <ArrowUpRight aria-hidden="true" className="project-link-arrow size-3 shrink-0" />
           </a>
         )}
       </div>
