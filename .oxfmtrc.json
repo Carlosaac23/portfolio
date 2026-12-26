@@ -1,8 +1,7 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "ignorePatterns": ["dist"],
+  "ignorePatterns": ["/data/src/index.tsx"],
   "singleQuote": true,
-  "jsxSingleQuote": true,
   "trailingComma": "es5",
   "arrowParens": "avoid",
   "sortImports": {
@@ -15,6 +14,10 @@
       ["value-parent", "value-sibling", "value-index"],
       "unknown"
     ]
+  },
+  "sortTailwindcss": {
+    "stylesheet": "./app/globals.css",
+    "functions": ["clsx", "cn"]
   },
   "sortPackageJson": {
     "sortScripts": true
