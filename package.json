@@ -1,29 +1,36 @@
 {
   "name": "portfolio",
+  "private": true,
   "author": {
     "name": "Carlos Acosta",
-    "email": "carlosaac232001@proton.me"
+    "email": "carlosaac232001@proton.me",
+    "url": "https://carlosaac23.me"
   },
-  "type": "module",
   "scripts": {
-    "build": "tsc",
-    "dev": "tsx watch --env-file=.env src/server.ts",
+    "build": "next build",
+    "dev": "next dev",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "start": "node dist/server.js"
+    "start": "next start"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.11",
-    "hono": "^5.0.1"
+    "geist": "^1.10.0",
+    "lucide-react": "^1.96.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
   },
   "packageManager": "pnpm@12.23.0"
 }
