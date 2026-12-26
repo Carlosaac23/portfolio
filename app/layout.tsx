@@ -4,15 +4,14 @@ import { GeistSerif } from 'geist/font/serif';
 
 import Footer from '@/components/footer';
 
+import socialImage from './og-image.png';
 import './globals.css';
 
 const title = 'Carlos Acosta | Software Engineering';
 const description =
   'Self-taught developer based in Colombia, building useful software through backend development and working toward AI engineering. Explore my projects and get in touch.';
 const url = 'https://carlosaac23.me';
-const image = '/app/<static/og-image.png>';
-const imageAlt =
-  'Carlos Acosta — self-taught developer based in Colombia. Backend development, with a growing focus on AI.';
+const imageAlt = 'Carlos Acosta, Backend Developer, with his illustrated avatar';
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
@@ -49,10 +48,10 @@ export const metadata: Metadata = {
     siteName: 'Carlos Acosta',
     images: [
       {
-        url: image,
+        url: socialImage.src,
         type: 'image/png',
-        width: 1200,
-        height: 630,
+        width: socialImage.width,
+        height: socialImage.height,
         alt: imageAlt,
       },
     ],
@@ -61,7 +60,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title,
     description,
-    images: [{ url: image, alt: imageAlt }],
+    images: [{ url: socialImage.src, alt: imageAlt }],
   },
 };
 

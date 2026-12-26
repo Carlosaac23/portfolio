@@ -1,76 +1,49 @@
 # Carlos Acosta — Portfolio
 
-![Hola](./public/static/og-image.png)
+My personal portfolio features projects in backend and web development. I built it with the Next.js App Router, React, TypeScript, and Tailwind CSS, with Geist Serif for typography.
 
-My personal portfolio, built with Hono, server-rendered TSX, and TypeScript. It showcases my projects and my path from self-taught development toward AI engineering.
+[Visit the portfolio](https://carlosaac23.me/)
 
-[Visit the portfolio](https://www.carlosaac23.me/)
+![Carlos Acosta, Backend Developer, with his illustrated avatar](./app/og-image.png)
 
 ## Local development
 
-Install Node.js and the pnpm version declared in `package.json`, then run these commands from the repository root:
+Install Node.js and the pnpm version pinned in `package.json`. CI runs on Node.js 26.
 
 ```bash
 pnpm install
-cp .env.example .env
 pnpm dev
 ```
 
-Open `http://localhost:4000` (or the port configured in `.env`). The development server reloads when source files change.
-
-## Configuration
-
-| Variable | Default | Purpose           |
-| -------- | ------- | ----------------- |
-| `PORT`   | `4000`  | HTTP server port. |
+Open [http://localhost:3000](http://localhost:3000). Local development requires no environment variables.
 
 ## Build and checks
 
 ```bash
-pnpm build
 pnpm lint
 pnpm fmt:check
+pnpm build
 ```
 
-`pnpm build` compiles the application into `dist/`. Run `pnpm fmt` to apply formatting, or `pnpm lint:fix` for automatic lint fixes.
-
-To start the compiled app with environment variables supplied by your hosting platform:
-
-```bash
-pnpm start
-```
-
-To test the production build locally using `.env`:
-
-```bash
-node --env-file=.env dist/server.js
-```
-
-Run the app from the repository root so it can serve `public/static/`. The start script does not load `.env` automatically.
+`pnpm build` checks types and writes the production build to `.next/`. Run `pnpm start` to serve that build locally.
 
 ## Project structure
 
 ```text
-src/
-├── components/       # Page sections and reusable TSX components
-├── config/env.ts     # Environment configuration
-├── data/             # Social links and curated projects
-├── types/            # Shared TypeScript types
-├── index.tsx         # Hono application, layout, routes, and metadata
-└── server.ts         # Node.js server entry point
-public/static/
-├── fonts/            # Geist font
-├── projects/         # Project screenshots
-├── og-image.png      # Social sharing image (1200 × 630)
-├── og-image.svg      # Editable source for the sharing image
-├── reset.css
-└── style.css
+app/
+├── layout.tsx         # Site metadata and shared layout
+├── page.tsx           # Homepage
+├── globals.css        # Tailwind CSS and global styles
+├── icon.png           # Site icon and profile illustration
+└── og-image.png       # Social preview shared with this README
+components/            # Footer, contact links, and project list and cards
+data/
+├── projects.ts        # Curated project entries
+└── links.ts           # Contact and profile links
+types/                  # Shared TypeScript types
+next.config.ts          # Next.js configuration
 ```
 
 ## Updating projects
 
-Edit [`src/data/projects.ts`](src/data/projects.ts) to add, remove, or reorder entries in **Selected work**. The homepage renders this list directly, so it displays the projects without calling the GitHub API or requiring a token.
-
-- Set the project name, description, repository URL, and technologies as they should appear on the site.
-- Add `demoUrl` to show a **Live demo** link.
-- Save screenshots in `public/static/projects/`. Set `image.src` to a `/static/projects/` URL and include alt text and the image's pixel dimensions. Omit `image` to show the repository preview instead.
+Edit [`data/projects.ts`](data/projects.ts) to add, remove, or reorder entries in **Projects**. Each entry includes a name, description, repository URL, and technologies. Add the optional `demoUrl` field to show a **Live demo** link.

@@ -2,26 +2,29 @@
 
 ## Project Structure & Module Organization
 
-This portfolio uses Hono, server-rendered TSX, and TypeScript on Node.js. `src/server.ts` starts the server; `src/index.tsx` defines the application, page layout, and routes. Reusable UI lives in `src/components/`, GitHub fetching and link data in `src/lib/`, shared types in `src/types/`, and environment configuration in `src/config/env.ts`. `src/cache.ts` caches repository results. Static CSS, images, and fonts live in `public/static/`, served at `/static/*`. Compiled output goes into `dist/`.
+This portfolio uses the Next.js App Router, React, TypeScript, and Tailwind CSS. `app/page.tsx` composes the homepage, `app/layout.tsx` defines the root layout and site metadata, and `app/globals.css` defines global styles. Reusable UI lives in `components/`, curated projects and contact links in `data/`, and shared types in `types/`. Next.js configuration lives in `next.config.ts`.
+
+The root layout imports `app/og-image.png` for Open Graph and Twitter metadata. The README embeds the same file. Update the image and its alt text together when the social preview changes.
 
 ## Build, Test, and Development Commands
 
 Use pnpm, pinned through the `packageManager` field, and keep `pnpm-lock.yaml` updated when dependencies change.
 
 - `pnpm install`: install dependencies.
-- `pnpm dev`: watch and run `src/server.ts`, loading variables from `.env`; the default URL is `http://localhost:3000`.
-- `pnpm build`: compile TypeScript into `dist/` and check types.
-- `pnpm lint`: run Oxlint with correctness checks and the Node plugin.
+- `pnpm dev`: run the Next.js development server at `http://localhost:3000` by default.
+- `pnpm build`: check types and write the production build to `.next/`.
+- `pnpm start`: serve the production build after running `pnpm build`.
+- `pnpm lint`: run Oxlint with the repository's correctness rules.
 - `pnpm fmt:check`: check formatting without changing files.
 - `pnpm fmt` / `pnpm lint:fix`: apply formatting or automatic lint fixes; review the resulting diff.
 
 ## Coding Style & Naming Conventions
 
-Follow the existing two-space indentation, semicolons, single quotes (including JSX), and ES5 trailing commas. Oxfmt also sorts imports. Use strict TypeScript, explicit type-only imports, and `.js` extensions for local module imports. Name files in lowercase or kebab-case (for example, `project-card.tsx`), components and types in PascalCase, and functions and variables in camelCase. Components use `hono/jsx`; follow its existing `class` attribute convention.
+Follow the Oxfmt configuration for two-space indentation, semicolons, single quotes in TypeScript, double quotes in JSX attributes, ES5 trailing commas, and import sorting. Use strict TypeScript and explicit type-only imports. Use the `@/` alias or relative paths for local imports and omit extensions for code modules. Name files in lowercase or kebab-case (for example, `project-card.tsx`), components and types in PascalCase, and functions and variables in camelCase. Use React's `className` attribute for CSS classes.
 
 ## Testing Guidelines
 
-There is no configured test framework, test script, or coverage threshold. Before submitting changes, run `pnpm build`, `pnpm lint`, and `pnpm fmt:check`. Manually verify the homepage, static assets, external links, responsive layout, and relevant empty/error states. For GitHub-fetching changes, verify cached results and failed-request behavior.
+Before submitting changes, run `pnpm build`, `pnpm lint`, and `pnpm fmt:check`. Manually verify the homepage, static assets, external links, responsive layout, and relevant empty or error states. For social metadata changes, inspect the rendered Open Graph and Twitter tags and check that each image URL serves the expected image.
 
 ## Commit & Pull Request Guidelines
 
@@ -29,7 +32,7 @@ Whenever the user requests Git commits, delegate the task to the committer subag
 
 ## Security & Configuration
 
-Keep `.env` and tokens out of Git. Configuration supports `PORT` (default `3000`), optional `GITHUB_TOKEN`, and `CACHE_TTL_MS` (default `3600000`). Avoid logging credentials or including them in screenshots and fixtures.
+Local development requires no environment variables. Keep any local environment files and deployment credentials out of Git, logs, screenshots, and fixtures.
 
 ## Subagent Delegation
 
