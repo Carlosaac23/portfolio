@@ -1,37 +1,22 @@
 import type { Metadata, Viewport } from 'next';
 
-import { GeistSerif } from 'geist/font/serif';
+import { GeistSerif } from 'geist/font/serif/variable';
 
 import Footer from '@/components/footer';
 
 import socialImage from './og-image.png';
 import './globals.css';
 
-const title = 'Carlos Acosta | Software Engineering';
+const title = 'Carlos Acosta | Backend Developer';
 const description =
-  'Self-taught developer based in Colombia, building useful software through backend development and working toward AI engineering. Explore my projects and get in touch.';
-const url = 'https://carlosaac23.me';
+  'Backend Developer in Colombia building APIs and developer tools.  Explore my projects in backend development and my growing focus on AI.';
+const url = 'https://www.carlosaac23.me';
 const imageAlt = 'Carlos Acosta, Backend Developer, with his illustrated avatar';
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
   title,
   description,
-  keywords: [
-    'Carlos Acosta',
-    'Backend Developer',
-    'Software Engineer',
-    'TypesScript',
-    'JavaScript',
-    'React',
-    'Go',
-    'Golang',
-    'AI',
-    'Node.js',
-    'Python',
-    'Next.js',
-    'Portfolio',
-  ],
   authors: [{ name: 'Carlos Acosta' }],
   robots: {
     index: true,
@@ -44,7 +29,7 @@ export const metadata: Metadata = {
     type: 'website',
     title,
     description,
-    url,
+    url: '/',
     siteName: 'Carlos Acosta',
     images: [
       {
@@ -65,8 +50,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#fafafa',
-  colorScheme: 'light',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+  ],
+  colorScheme: 'light dark',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

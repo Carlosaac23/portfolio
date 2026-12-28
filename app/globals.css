@@ -3,6 +3,7 @@
 :root {
   --background: #fafafa;
   --foreground: #0a0a0a;
+  color-scheme: light;
 }
 
 @theme inline {
