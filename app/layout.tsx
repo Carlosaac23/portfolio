@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 
+import { Analytics } from '@vercel/analytics/next';
 import { GeistSerif } from 'geist/font/serif/variable';
 
 import Footer from '@/components/footer';
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className="flex min-h-full flex-col">
         {children}
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
