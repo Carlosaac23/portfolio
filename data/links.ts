@@ -17,6 +17,11 @@ export const links: readonly Link[] = [
     label: 'LinkedIn',
   },
   {
+    url: '/resume.pdf',
+    title: 'My PDF resume',
+    label: 'Resume',
+  },
+  {
     url: 'mailto:carlosaac232001@proton.me',
     title: 'Send an email to Carlos Acosta',
     label: 'Mail me',
