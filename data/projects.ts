@@ -23,4 +23,12 @@ export const projects: readonly Project[] = [
     demoUrl: 'https://www.genkey-cli.site/',
     technologies: ['TypeScript', 'Node.js', 'Clipboardy'],
   },
+  {
+    name: 'Kellytix',
+    description:
+      'A football analytics dashboard and data pipeline for studying value betting with the Kelly criterion.',
+    repositoryUrl: 'https://github.com/UPC-DEVS/Kellytix',
+    demoUrl: 'https://kellytix.site',
+    technologies: ['TypeScript', 'React', 'Python', 'Pandas'],
+  },
 ];
